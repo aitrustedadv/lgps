@@ -1,0 +1,17 @@
+{
+  "sector": 4,
+  "title": "Motivation & Career Values",
+  "type": "multiple_choice_abcd",
+  "questions": [
+    {"id":1,"question":"What drives you to succeed the most?","options":[{"key":"A","label":"Achieving personal goals"},{"key":"B","label":"Helping others succeed"},{"key":"C","label":"Gaining recognition"},{"key":"D","label":"Overcoming challenges"}],"map":{"A":"SELF_GROWTH","B":"HELPING","C":"RECOGNITION","D":"CHALLENGE"}},
+    {"id":2,"question":"Which of these excites you the most?","options":[{"key":"A","label":"Learning something new"},{"key":"B","label":"Solving complex problems"},{"key":"C","label":"Helping others grow"},{"key":"D","label":"Earning rewards"}],"map":{"A":"LEARNING","B":"PROBLEM_SOLVING","C":"HELPING","D":"REWARDS"}},
+    {"id":3,"question":"When faced with a task, what motivates you to keep going?","options":[{"key":"A","label":"Sense of accomplishment"},{"key":"B","label":"Helping others"},{"key":"C","label":"Challenge and growth"},{"key":"D","label":"Potential rewards"}],"map":{"A":"ACCOMPLISH","B":"HELPING","C":"CHALLENGE","D":"REWARDS"}},
+    {"id":4,"question":"What type of work environment energizes you most?","options":[{"key":"A","label":"Collaborative teamwork"},{"key":"B","label":"Independent focus"},{"key":"C","label":"A mix of both"},{"key":"D","label":"Constantly changing challenges"}],"map":{"A":"COLLABORATIVE","B":"INDEPENDENT","C":"MIX","D":"DYNAMIC"}},
+    {"id":5,"question":"Which best describes what you want from work?","options":[{"key":"A","label":"Stability and security"},{"key":"B","label":"Innovation and new experiences"},{"key":"C","label":"Impacting others' lives"},{"key":"D","label":"Continuous learning"}],"map":{"A":"STABILITY","B":"INNOVATION","C":"IMPACT","D":"LEARNING"}},
+    {"id":6,"question":"What makes you feel most proud of your work?","options":[{"key":"A","label":"Solving tough problems"},{"key":"B","label":"Helping others succeed"},{"key":"C","label":"Creative freedom"},{"key":"D","label":"Financial success"}],"map":{"A":"PROBLEM_SOLVING","B":"HELPING","C":"CREATIVITY","D":"FINANCIAL"}},
+    {"id":7,"question":"When setting goals, what’s most important?","options":[{"key":"A","label":"Personal growth"},{"key":"B","label":"Helping others"},{"key":"C","label":"Financial reward"},{"key":"D","label":"Making a lasting impact"}],"map":{"A":"GROWTH","B":"HELPING","C":"FINANCIAL","D":"IMPACT"}},
+    {"id":8,"question":"How do you prefer to spend free time?","options":[{"key":"A","label":"Exploring new ideas"},{"key":"B","label":"Working on challenging projects"},{"key":"C","label":"Volunteering/helping others"},{"key":"D","label":"Relaxing and recharging"}],"map":{"A":"CURIOUS","B":"CHALLENGE","C":"HELPING","D":"REST"}},
+    {"id":9,"question":"What inspires you to take action?","options":[{"key":"A","label":"A clear plan"},{"key":"B","label":"Positive feedback"},{"key":"C","label":"Making a difference"},{"key":"D","label":"Personal gain"}],"map":{"A":"PLANS","B":"FEEDBACK","C":"IMPACT","D":"PERSONAL_GAIN"}},
+    {"id":10,"question":"Which is most important in your career?","options":[{"key":"A","label":"Making a positive impact"},{"key":"B","label":"Continuously learning"},{"key":"C","label":"Job security"},{"key":"D","label":"High salary"}],"map":{"A":"IMPACT","B":"LEARNING","C":"SECURITY","D":"SALARY"}}
+  ]
+}

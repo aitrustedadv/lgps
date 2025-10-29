@@ -1,0 +1,177 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: StudentsAPI with Lambda + DynamoDB + API Gateway (Register/Login/Quiz/Recommend
+  + Careers)
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.12
+    MemorySize: 512
+    Environment:
+      Variables:
+        ALLOWED_ORIGIN: '*'
+Resources:
+  StudentsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+      - AttributeName: id
+        AttributeType: S
+      - AttributeName: email
+        AttributeType: S
+      KeySchema:
+      - AttributeName: id
+        KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      GlobalSecondaryIndexes:
+      - IndexName: email-index
+        KeySchema:
+        - AttributeName: email
+          KeyType: HASH
+        Projection:
+          ProjectionType: ALL
+  QuizTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+      - AttributeName: student_id
+        AttributeType: S
+      - AttributeName: quiz_id
+        AttributeType: N
+      KeySchema:
+      - AttributeName: student_id
+        KeyType: HASH
+      - AttributeName: quiz_id
+        KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+  CareersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+      - AttributeName: career_id
+        AttributeType: S
+      - AttributeName: interest_category
+        AttributeType: S
+      KeySchema:
+      - AttributeName: career_id
+        KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      GlobalSecondaryIndexes:
+      - IndexName: interest-index
+        KeySchema:
+        - AttributeName: interest_category
+          KeyType: HASH
+        Projection:
+          ProjectionType: ALL
+  StudentsApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: StudentsAPI
+      StageName: Prod
+      Cors:
+        AllowMethods: '''OPTIONS,GET,POST'''
+        AllowHeaders: '''Content-Type,Authorization'''
+        AllowOrigin: '''*'''
+  StudentsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: lambda_function.lambda_handler
+      CodeUri: StudentsFunction
+      Policies:
+      - DynamoDBCrudPolicy:
+          TableName:
+            Ref: StudentsTable
+      - DynamoDBCrudPolicy:
+          TableName:
+            Ref: QuizTable
+      Environment:
+        Variables:
+          STUDENTS_TABLE:
+            Ref: StudentsTable
+          QUIZ_TABLE:
+            Ref: QuizTable
+      Events:
+        GetStudents:
+          Type: Api
+          Properties:
+            Path: /students
+            Method: GET
+            RestApiId:
+              Ref: StudentsApi
+        PostStudent:
+          Type: Api
+          Properties:
+            Path: /students
+            Method: POST
+            RestApiId:
+              Ref: StudentsApi
+        Login:
+          Type: Api
+          Properties:
+            Path: /login
+            Method: POST
+            RestApiId:
+              Ref: StudentsApi
+        PostQuiz:
+          Type: Api
+          Properties:
+            Path: /quiz
+            Method: POST
+            RestApiId:
+              Ref: StudentsApi
+    Metadata:
+      SamResourceId: StudentsFunction
+  RecommendationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: recommendation.lambda_handler
+      CodeUri: RecommendationFunction
+      Runtime: python3.12
+      MemorySize: 1024
+      Timeout: 30
+      Policies:
+      - DynamoDBReadPolicy:
+          TableName:
+            Ref: StudentsTable
+      - DynamoDBReadPolicy:
+          TableName:
+            Ref: QuizTable
+      - DynamoDBReadPolicy:
+          TableName:
+            Ref: CareersTable
+      Environment:
+        Variables:
+          STUDENTS_TABLE:
+            Ref: StudentsTable
+          QUIZ_TABLE:
+            Ref: QuizTable
+          CAREERS_TABLE:
+            Ref: CareersTable
+          ALLOWED_ORIGIN: '*'
+      Events:
+        GetRecommendations:
+          Type: Api
+          Properties:
+            Path: /recommendations/{student_id}
+            Method: GET
+            RestApiId:
+              Ref: StudentsApi
+    Metadata:
+      SamResourceId: RecommendationFunction
+Outputs:
+  StudentsTableName:
+    Description: DynamoDB Students Table
+    Value:
+      Ref: StudentsTable
+  QuizTableName:
+    Description: DynamoDB Quiz Table
+    Value:
+      Ref: QuizTable
+  CareersTableName:
+    Description: DynamoDB Careers Table
+    Value:
+      Ref: CareersTable
+  ApiUrl:
+    Description: API Gateway endpoint
+    Value:
+      Fn::Sub: https://${StudentsApi}.execute-api.${AWS::Region}.amazonaws.com/Prod

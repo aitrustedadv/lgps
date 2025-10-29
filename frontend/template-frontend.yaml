@@ -1,0 +1,75 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Frontend hosting for LifetimeGPS React App
+
+Parameters:
+  ExistingBucketName:
+    Type: String
+    Description: Optional existing bucket name to use
+    Default: ""
+
+Conditions:
+  HasExistingBucket: !Not [ !Equals [ !Ref ExistingBucketName, "" ] ]
+  HasNoExistingBucket: !Equals [ !Ref ExistingBucketName, "" ]
+
+Resources:
+  # Only create a new bucket if no existing bucket is provided
+  LifetimeGPSBucket:
+    Type: AWS::S3::Bucket
+    Condition: HasNoExistingBucket
+    Properties:
+      BucketName: !If
+        - HasExistingBucket
+        - !Ref "AWS::NoValue"
+        - !Ref ExistingBucketName
+      AccessControl: PublicRead
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+
+  # Always create the policy, attach to the bucket (existing or new)
+  LifetimeGPSBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ExistingBucketName
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: PublicReadGetObject
+            Effect: Allow
+            Principal: "*"
+            Action: "s3:GetObject"
+            Resource: !Sub "arn:aws:s3:::${ExistingBucketName}/*"
+
+  # CloudFront distribution pointing to the bucket
+  LifetimeGPSDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Origins:
+          - Id: S3Origin
+            DomainName: !Sub "${ExistingBucketName}.s3.amazonaws.com"
+            S3OriginConfig: {}
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+          CachedMethods:
+            - GET
+            - HEAD
+          ForwardedValues:
+            QueryString: false
+            Cookies:
+              Forward: none
+        DefaultRootObject: index.html
+
+Outputs:
+  WebsiteBucket:
+    Description: S3 Bucket hosting the frontend
+    Value: !Ref ExistingBucketName
+
+  CloudFrontURL:
+    Description: CloudFront distribution domain name
+    Value: !GetAtt LifetimeGPSDistribution.DomainName

@@ -1,0 +1,29 @@
+{
+  "sector": 5,
+  "title": "Top 5 Industry Interests (allocate 100%)",
+  "type": "slider_total_100",
+  "choices": [
+    "Emergency Services / First Responder",
+    "Military",
+    "Skilled Trades",
+    "Building / Construction",
+    "Vehicles / Aviation",
+    "Real Estate / Brokerage",
+    "Sports / Fitness",
+    "Arts / Performance",
+    "Animals / Nature",
+    "Health / Wellness",
+    "Gaming / Interactive Media",
+    "Teaching / Coaching",
+    "Software Development",
+    "Hardware Technology",
+    "Content Creation",
+    "Finance / Data",
+    "Writing / Communication",
+    "Architectural Design / City Planning",
+    "Engineering",
+    "Renewable Energy / Science",
+    "Information / Cyber Security",
+    "Attorney / Law"
+  ]
+}

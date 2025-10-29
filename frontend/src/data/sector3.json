@@ -1,0 +1,22 @@
+{
+  "sector": 3,
+  "title": "Social & Leadership Style (Yes/No)",
+  "type": "yes_no",
+  "questions": [
+    {"id":1,"statement":"I feel energized when I’m around a lot of people.","yes":"EXTROVERSION","no":"INTROVERSION"},
+    {"id":2,"statement":"I prefer deep one-on-one conversations over group discussions.","yes":"PREFERS_ONE_ON_ONE","no":"PREFERS_GROUP"},
+    {"id":3,"statement":"I need time alone to recharge after socializing.","yes":"NEEDS_ALONE_TIME","no":"REFUELS_BY_SOCIAL"},
+    {"id":4,"statement":"I enjoy being the center of attention in social settings.","yes":"ENJOYS_ATTENTION","no":"DISLIKES_ATTENTION"},
+    {"id":5,"statement":"I would rather spend my free time with a few close friends than at a big event.","yes":"SMALL_GROUP_PREFERENCE","no":"LARGE_EVENT_PREFERENCE"},
+    {"id":6,"statement":"I like taking charge and making decisions in a group.","yes":"TAKES_LEAD","no":"FOLLOWS_LEAD"},
+    {"id":7,"statement":"I feel more comfortable following a strong leader than being one.","yes":"PREFERS_FOLLOWING","no":"PREFERS_LEADING"},
+    {"id":8,"statement":"When there’s a problem, I naturally step up to find a solution.","yes":"PROBLEM_SOLVER","no":"AVOIDS_LEADING_SOLUTION"},
+    {"id":9,"statement":"I prefer being the person who supports the leader rather than leading myself.","yes":"SUPPORT_ROLE","no":"LEADER_ROLE"},
+    {"id":10,"statement":"People often look to me for direction in group situations.","yes":"LOOKED_TO_FOR_DIRECTION","no":"NOT_LOOKED_TO"},
+    {"id":11,"statement":"I enjoy trying new things, even if there’s a chance I might fail.","yes":"RISK_TAKER","no":"RISK_AVERSE"},
+    {"id":12,"statement":"I prefer to have a solid plan rather than taking chances.","yes":"PLANNER","no":"SPONTANEOUS"},
+    {"id":13,"statement":"I’m willing to take big risks if there’s a chance for big rewards.","yes":"BIG_RISK","no":"CAUTIOUS"},
+    {"id":14,"statement":"I like knowing exactly what to expect instead of dealing with uncertainty.","yes":"LIKES_CERTAINTY","no":"OK_WITH_UNCERTAINTY"},
+    {"id":15,"statement":"I get excited by challenges that push me out of my comfort zone.","yes":"CHALLENGE_SEEKER","no":"COMFORT_SEEKER"}
+  ]
+}
